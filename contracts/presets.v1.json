@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.0.0",
+  "presets": [
+    {
+      "id": "supernova-split",
+      "name": "Supernova Split",
+      "subtitle": "Teal & Orange Flash + Punch Zoom",
+      "motion": {
+        "profile": "punch-zoom",
+        "depthIntensity": 0.78,
+        "speed": 1.0,
+        "punchCurve": 0.85,
+        "shakeAmplitude": 0.25,
+        "seamlessLoop": false
+      },
+      "optics": {
+        "presetId": "supernova-split",
+        "focusDepth": 0.68,
+        "apertureBlur": 0.58,
+        "motionBlur": 0.72,
+        "halationBloom": 0.52,
+        "lightLeak": 0.35,
+        "flashContrast": 0.62,
+        "vignette": 0.55,
+        "chromaticAberration": 0.30,
+        "filmGrain": 0.16,
+        "shadowTintHex": "#0A2533",
+        "highlightTintHex": "#F7BA63",
+        "saturation": 1.05
+      }
+    },
+    {
+      "id": "silver-strobe",
+      "name": "Silver Strobe",
+      "subtitle": "Mono Ciano Frio + Snap Whip",
+      "motion": {
+        "profile": "snap-whip",
+        "depthIntensity": 0.82,
+        "speed": 1.15,
+        "punchCurve": 0.65,
+        "shakeAmplitude": 0.32,
+        "seamlessLoop": false
+      },
+      "optics": {
+        "presetId": "silver-strobe",
+        "focusDepth": 0.68,
+        "apertureBlur": 0.52,
+        "motionBlur": 0.80,
+        "halationBloom": 0.62,
+        "lightLeak": 0.18,
+        "flashContrast": 0.74,
+        "vignette": 0.62,
+        "chromaticAberration": 0.38,
+        "filmGrain": 0.22,
+        "shadowTintHex": "#0D222B",
+        "highlightTintHex": "#CFE8F2",
+        "saturation": 0.32
+      }
+    },
+    {
+      "id": "amber-tape",
+      "name": "Amber Tape",
+      "subtitle": "Flash Quente Sépia + Drift 2.5D",
+      "motion": {
+        "profile": "supernova-drift",
+        "depthIntensity": 0.72,
+        "speed": 0.95,
+        "punchCurve": 0.45,
+        "shakeAmplitude": 0.20,
+        "seamlessLoop": true
+      },
+      "optics": {
+        "presetId": "amber-tape",
+        "focusDepth": 0.68,
+        "apertureBlur": 0.64,
+        "motionBlur": 0.45,
+        "halationBloom": 0.56,
+        "lightLeak": 0.48,
+        "flashContrast": 0.58,
+        "vignette": 0.58,
+        "chromaticAberration": 0.22,
+        "filmGrain": 0.20,
+        "shadowTintHex": "#1C110A",
+        "highlightTintHex": "#F29F4B",
+        "saturation": 0.92
+      }
+    },
+    {
+      "id": "crimson-impact",
+      "name": "Crimson Impact",
+      "subtitle": "Light Leak Carmesim + Impacto",
+      "motion": {
+        "profile": "punch-zoom",
+        "depthIntensity": 0.86,
+        "speed": 1.2,
+        "punchCurve": 0.95,
+        "shakeAmplitude": 0.38,
+        "seamlessLoop": false
+      },
+      "optics": {
+        "presetId": "crimson-impact",
+        "focusDepth": 0.68,
+        "apertureBlur": 0.60,
+        "motionBlur": 0.85,
+        "halationBloom": 0.68,
+        "lightLeak": 0.78,
+        "flashContrast": 0.72,
+        "vignette": 0.68,
+        "chromaticAberration": 0.44,
+        "filmGrain": 0.22,
+        "shadowTintHex": "#140812",
+        "highlightTintHex": "#F06A5B",
+        "saturation": 1.08
+      }
+    },
+    {
+      "id": "original-pure",
+      "name": "Original Puro",
+      "subtitle": "Cores Intactas + Órbita 2.5D",
+      "motion": {
+        "profile": "orbit-loop",
+        "depthIntensity": 0.65,
+        "speed": 0.9,
+        "punchCurve": 0.0,
+        "shakeAmplitude": 0.08,
+        "seamlessLoop": true
+      },
+      "optics": {
+        "presetId": "original-pure",
+        "focusDepth": 0.68,
+        "apertureBlur": 0.35,
+        "motionBlur": 0.20,
+        "halationBloom": 0.0,
+        "lightLeak": 0.0,
+        "flashContrast": 0.0,
+        "vignette": 0.0,
+        "chromaticAberration": 0.0,
+        "filmGrain": 0.0,
+        "shadowTintHex": "#000000",
+        "highlightTintHex": "#FFFFFF",
+        "saturation": 1.0
+      }
+    }
+  ]
+}

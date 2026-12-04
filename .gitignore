@@ -1,0 +1,21 @@
+# Dependencies & build
+node_modules/
+dist/
+dist-ssr/
+coverage/
+playwright-report/
+test-results/
+.vite/
+*.tsbuildinfo
+
+# Local & OS
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example
+
+# Media / local cache
+*.mp4
+*.webm
+*.zip

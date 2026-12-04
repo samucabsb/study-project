@@ -34,12 +34,15 @@ describe('contracts and domain invariants', () => {
     const motion = sanitizeMotionSpec({
       profile: 'punch-zoom',
       depthIntensity: 99,
+      horizontalPan: -2,
+      panDirection: 'center-to-right',
       speed: -5,
       punchCurve: Number.NaN,
       shakeAmplitude: 2,
       seamlessLoop: true,
     });
     expect(motion.depthIntensity).toBe(1);
+    expect(motion.horizontalPan).toBe(0);
     expect(motion.speed).toBe(0.25);
     expect(motion.punchCurve).toBe(0);
     expect(motion.shakeAmplitude).toBe(1);

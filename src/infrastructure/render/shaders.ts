@@ -83,13 +83,15 @@ void main() {
     return;
   }
 
-  vec2 parallaxVec = vec2(uOffset.x, -uOffset.y) * (0.25 + 1.95 * uDepthIntensity);
+  vec2 cameraPan = vec2(uOffset.x, -uOffset.y);
+  vec2 pannedBaseUv = baseImgUv - cameraPan;
+  vec2 parallaxVec = cameraPan * (0.25 + 0.95 * uDepthIntensity);
 
   const int LINEAR_STEPS = 16;
   const int BINARY_STEPS = 5;
 
-  vec2 startUv = baseImgUv - parallaxVec * (1.0 - uFocusDepth);
-  vec2 endUv = baseImgUv + parallaxVec * uFocusDepth;
+  vec2 startUv = pannedBaseUv - parallaxVec * (1.0 - uFocusDepth);
+  vec2 endUv = pannedBaseUv + parallaxVec * uFocusDepth;
 
   float stepSize = 1.0 / float(LINEAR_STEPS);
   float hitT = 1.0;

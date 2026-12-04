@@ -9,6 +9,7 @@ const PROFILES: CameraMotionSpec['profile'][] = [
   'snap-whip',
   'orbit-loop',
   'zoom-out-reveal',
+  'horizontal-glide',
 ];
 
 describe('cameraKinematics', () => {
@@ -17,6 +18,8 @@ describe('cameraKinematics', () => {
       const spec: CameraMotionSpec = {
         profile,
         depthIntensity: 0.8,
+        horizontalPan: 0.8,
+        panDirection: 'auto',
         speed: 1.0,
         punchCurve: 0.75,
         shakeAmplitude: 0.25,
@@ -37,6 +40,8 @@ describe('cameraKinematics', () => {
       const spec: CameraMotionSpec = {
         profile,
         depthIntensity: 1.0,
+        horizontalPan: 1.0,
+        panDirection: 'left-to-right',
         speed: 1.8,
         punchCurve: 1.0,
         shakeAmplitude: 1.0,
@@ -53,10 +58,38 @@ describe('cameraKinematics', () => {
     }
   });
 
+  it('slides cleanly from center toward right or left when directional pan is set', () => {
+    const base: CameraMotionSpec = {
+      profile: 'horizontal-glide',
+      depthIntensity: 0.75,
+      horizontalPan: 0.9,
+      panDirection: 'center-to-right',
+      speed: 1.0,
+      punchCurve: 0,
+      shakeAmplitude: 0,
+      seamlessLoop: false,
+    };
+
+    const startRight = evaluateCameraAt(0, base);
+    const midRight = evaluateCameraAt(0.5, base);
+    const endRight = evaluateCameraAt(1, base);
+    expect(startRight.offsetX).toBeCloseTo(0, 5);
+    expect(midRight.offsetX).toBeGreaterThan(0.015);
+    expect(endRight.offsetX).toBeGreaterThan(midRight.offsetX);
+
+    const toLeft: CameraMotionSpec = { ...base, panDirection: 'center-to-left' };
+    const startLeft = evaluateCameraAt(0, toLeft);
+    const endLeft = evaluateCameraAt(1, toLeft);
+    expect(startLeft.offsetX).toBeCloseTo(0, 5);
+    expect(endLeft.offsetX).toBeLessThan(-0.02);
+  });
+
   it('produces strong positive initial velocity on punch-zoom entrance', () => {
     const punch: CameraMotionSpec = {
       profile: 'punch-zoom',
       depthIntensity: 0.8,
+      horizontalPan: 0.8,
+      panDirection: 'center-to-right',
       speed: 1.0,
       punchCurve: 0.9,
       shakeAmplitude: 0,
@@ -73,6 +106,8 @@ describe('cameraKinematics', () => {
     const camera = evaluateCameraAt(0, {
       profile: 'orbit-loop',
       depthIntensity: 0.5,
+      horizontalPan: 0.5,
+      panDirection: 'auto',
       speed: 1,
       punchCurve: 0,
       shakeAmplitude: 0,

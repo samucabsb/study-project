@@ -6,8 +6,8 @@ import type {
   RenderDimensions,
 } from './models';
 
-export const MAX_PARALLAX_SHIFT_UV = 0.045;
-export const MAX_CAMERA_OFFSET_UV = 0.022;
+export const MAX_PARALLAX_SHIFT_UV = 0.048;
+export const MAX_CAMERA_OFFSET_UV = 0.042;
 export const MAX_CAMERA_ROLL_RAD = 0.018;
 
 export function clamp(value: number, min: number, max: number): number {
@@ -34,10 +34,11 @@ export function hexToRgbNormalized(hex: string): readonly [number, number, numbe
 export function computeMinimumSafeZoom(
   depthIntensity: number,
   maxOffsetX: number = MAX_CAMERA_OFFSET_UV,
-  maxOffsetY: number = MAX_CAMERA_OFFSET_UV,
+  maxOffsetY: number = MAX_CAMERA_OFFSET_UV * 0.6,
   maxRollRad: number = MAX_CAMERA_ROLL_RAD,
 ): number {
   const safeIntensity = clamp(depthIntensity, 0, 1);
+  // Accounts for camera pan + differential depth separation around focus plane + roll
   const parallaxMargin = safeIntensity * MAX_PARALLAX_SHIFT_UV;
   const rollMargin = Math.abs(Math.sin(maxRollRad)) * 0.5;
   const worstCaseShift = Math.max(Math.abs(maxOffsetX), Math.abs(maxOffsetY)) + parallaxMargin + rollMargin;
@@ -49,6 +50,8 @@ export function sanitizeMotionSpec(motion: CameraMotionSpec): CameraMotionSpec {
   return {
     profile: motion.profile,
     depthIntensity: clamp(motion.depthIntensity, 0, 1),
+    horizontalPan: clamp(motion.horizontalPan, 0, 1),
+    panDirection: motion.panDirection,
     speed: clamp(motion.speed, 0.25, 2.5),
     punchCurve: clamp(motion.punchCurve, 0, 1),
     shakeAmplitude: clamp(motion.shakeAmplitude, 0, 1),

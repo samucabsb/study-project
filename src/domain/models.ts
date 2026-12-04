@@ -7,7 +7,15 @@ export type MotionPresetId =
   | 'punch-zoom'
   | 'snap-whip'
   | 'orbit-loop'
-  | 'zoom-out-reveal';
+  | 'zoom-out-reveal'
+  | 'horizontal-glide';
+
+export type HorizontalPanDirection =
+  | 'auto'
+  | 'center-to-right'
+  | 'center-to-left'
+  | 'left-to-right'
+  | 'right-to-left';
 
 export type AestheticPresetId =
   | 'supernova-split'
@@ -21,6 +29,8 @@ export type InferenceBackend = 'webgpu' | 'wasm' | 'synthetic';
 export interface CameraMotionSpec {
   readonly profile: MotionPresetId;
   readonly depthIntensity: number;
+  readonly horizontalPan: number;
+  readonly panDirection: HorizontalPanDirection;
   readonly speed: number;
   readonly punchCurve: number;
   readonly shakeAmplitude: number;

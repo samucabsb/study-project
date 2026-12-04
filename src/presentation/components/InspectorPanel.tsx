@@ -5,6 +5,7 @@ import type {
   AspectRatioPreset,
   CameraMotionSpec,
   ExportRequestDTO,
+  HorizontalPanDirection,
   MotionPresetId,
   OpticsAndGradeSpec,
 } from '../../domain/models';
@@ -24,11 +25,20 @@ interface InspectorPanelProps {
 }
 
 const MOTION_OPTIONS: ReadonlyArray<{ id: MotionPresetId; label: string }> = [
-  { id: 'punch-zoom', label: 'Punch Zoom (Clipe)' },
+  { id: 'punch-zoom', label: 'Punch Zoom + Pan (Clipe)' },
+  { id: 'horizontal-glide', label: 'Pan Horizontal 2.5D' },
   { id: 'supernova-drift', label: 'Supernova Drift 2.5D' },
   { id: 'snap-whip', label: 'Snap Whip (Impacto)' },
   { id: 'orbit-loop', label: 'Órbita 3D Loop' },
   { id: 'zoom-out-reveal', label: 'Zoom Out Reveal' },
+];
+
+const PAN_DIRECTION_OPTIONS: ReadonlyArray<{ id: HorizontalPanDirection; label: string }> = [
+  { id: 'center-to-right', label: 'Centro → Direita' },
+  { id: 'center-to-left', label: 'Centro → Esquerda' },
+  { id: 'left-to-right', label: 'Esquerda → Direita' },
+  { id: 'right-to-left', label: 'Direita → Esquerda' },
+  { id: 'auto', label: 'Vaivém Automático' },
 ];
 
 const ASPECT_OPTIONS: ReadonlyArray<{ id: AspectRatioPreset; label: string }> = [
@@ -171,6 +181,32 @@ export function InspectorPanel({
                 </select>
               </label>
 
+              <label className="select-row">
+                <span>Direção Horizontal</span>
+                <select
+                  value={motion.panDirection}
+                  onChange={(ev) => {
+                    onChangeMotion({
+                      ...motion,
+                      panDirection: ev.target.value as HorizontalPanDirection,
+                    });
+                  }}
+                >
+                  {PAN_DIRECTION_OPTIONS.map((opt) => (
+                    <option key={opt.id} value={opt.id}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <SliderRow
+                label="Movimento Horizontal"
+                value={motion.horizontalPan}
+                onChange={(v) => {
+                  onChangeMotion({ ...motion, horizontalPan: v });
+                }}
+              />
               <SliderRow
                 label="Profundidade 2.5D"
                 value={motion.depthIntensity}

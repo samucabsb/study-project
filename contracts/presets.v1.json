@@ -7,10 +7,12 @@
       "subtitle": "Teal & Orange Flash + Punch Zoom",
       "motion": {
         "profile": "punch-zoom",
-        "depthIntensity": 0.78,
+        "depthIntensity": 0.80,
+        "horizontalPan": 0.85,
+        "panDirection": "center-to-right",
         "speed": 1.0,
         "punchCurve": 0.85,
-        "shakeAmplitude": 0.25,
+        "shakeAmplitude": 0.22,
         "seamlessLoop": false
       },
       "optics": {
@@ -36,9 +38,11 @@
       "motion": {
         "profile": "snap-whip",
         "depthIntensity": 0.82,
+        "horizontalPan": 0.90,
+        "panDirection": "auto",
         "speed": 1.15,
         "punchCurve": 0.65,
-        "shakeAmplitude": 0.32,
+        "shakeAmplitude": 0.28,
         "seamlessLoop": false
       },
       "optics": {
@@ -63,10 +67,12 @@
       "subtitle": "Flash Quente Sépia + Drift 2.5D",
       "motion": {
         "profile": "supernova-drift",
-        "depthIntensity": 0.72,
+        "depthIntensity": 0.74,
+        "horizontalPan": 0.78,
+        "panDirection": "auto",
         "speed": 0.95,
         "punchCurve": 0.45,
-        "shakeAmplitude": 0.20,
+        "shakeAmplitude": 0.18,
         "seamlessLoop": true
       },
       "optics": {
@@ -92,9 +98,11 @@
       "motion": {
         "profile": "punch-zoom",
         "depthIntensity": 0.86,
+        "horizontalPan": 0.85,
+        "panDirection": "center-to-left",
         "speed": 1.2,
         "punchCurve": 0.95,
-        "shakeAmplitude": 0.38,
+        "shakeAmplitude": 0.34,
         "seamlessLoop": false
       },
       "optics": {
@@ -118,18 +126,20 @@
       "name": "Original Puro",
       "subtitle": "Cores Intactas + Órbita 2.5D",
       "motion": {
-        "profile": "orbit-loop",
-        "depthIntensity": 0.65,
+        "profile": "horizontal-glide",
+        "depthIntensity": 0.70,
+        "horizontalPan": 0.80,
+        "panDirection": "center-to-right",
         "speed": 0.9,
         "punchCurve": 0.0,
         "shakeAmplitude": 0.08,
-        "seamlessLoop": true
+        "seamlessLoop": false
       },
       "optics": {
         "presetId": "original-pure",
         "focusDepth": 0.68,
         "apertureBlur": 0.35,
-        "motionBlur": 0.20,
+        "motionBlur": 0.25,
         "halationBloom": 0.0,
         "lightLeak": 0.0,
         "flashContrast": 0.0,

@@ -8,6 +8,15 @@ export const MotionPresetIdSchema = z.enum([
   'snap-whip',
   'orbit-loop',
   'zoom-out-reveal',
+  'horizontal-glide',
+]);
+
+export const HorizontalPanDirectionSchema = z.enum([
+  'auto',
+  'center-to-right',
+  'center-to-left',
+  'left-to-right',
+  'right-to-left',
 ]);
 
 export const AestheticPresetIdSchema = z.enum([
@@ -21,6 +30,8 @@ export const AestheticPresetIdSchema = z.enum([
 export const CameraMotionSchema = z.object({
   profile: MotionPresetIdSchema,
   depthIntensity: z.number().min(0).max(1),
+  horizontalPan: z.number().min(0).max(1),
+  panDirection: HorizontalPanDirectionSchema,
   speed: z.number().min(0.25).max(2.5),
   punchCurve: z.number().min(0).max(1),
   shakeAmplitude: z.number().min(0).max(1),

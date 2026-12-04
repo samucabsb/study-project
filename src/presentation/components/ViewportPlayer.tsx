@@ -13,7 +13,7 @@ import type { ParallaxRendererPort } from '../../application/ports';
 type ViewMode = 'final' | 'original' | 'depth';
 
 interface ViewportPlayerProps {
-  readonly renderer: ParallaxRendererPort;
+  readonly renderer: ParallaxRendererPort | null;
   readonly textures: OcclusionTexturesArtifact | null;
   readonly motion: CameraMotionSpec;
   readonly optics: OpticsAndGradeSpec;
@@ -65,7 +65,7 @@ export function ViewportPlayer({
 
   // Continuous 60fps deterministic loop while playing (paused during export to avoid FBO contention)
   useEffect(() => {
-    if (!textures || exportProgress01 !== null) return;
+    if (!renderer || !textures || exportProgress01 !== null) return;
     let rafId = 0;
     let lastTs = performance.now();
 

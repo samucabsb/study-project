@@ -207,6 +207,7 @@ function normalizeDepthTensor(output: DepthEstimationPipelineOutput): {
   depthNormalized: Float32Array;
   depthWidth: number;
   depthHeight: number;
+  hasFiniteSpread: boolean;
 } {
   const tensor = output.predicted_depth;
   const dims = tensor.dims;
@@ -218,18 +219,24 @@ function normalizeDepthTensor(output: DepthEstimationPipelineOutput): {
 
   let minVal = Infinity;
   let maxVal = -Infinity;
+  let finiteCount = 0;
   for (let i = 0; i < count; i += 1) {
     const val = rawData[i] ?? 0;
+    if (!Number.isFinite(val)) continue;
+    finiteCount += 1;
     if (val < minVal) minVal = val;
     if (val > maxVal) maxVal = val;
   }
 
+  const hasFiniteSpread = finiteCount > count * 0.5 && maxVal - minVal > 1e-6;
   const range = Math.max(1e-6, maxVal - minVal);
   for (let i = 0; i < count; i += 1) {
-    out[i] = ((rawData[i] ?? 0) - minVal) / range;
+    const raw = rawData[i] ?? minVal;
+    const clamped = Number.isFinite(raw) ? raw : minVal;
+    out[i] = Math.min(1, Math.max(0, (clamped - minVal) / range));
   }
 
-  return { depthNormalized: out, depthWidth: width, depthHeight: height };
+  return { depthNormalized: out, depthWidth: width, depthHeight: height, hasFiniteSpread };
 }
 
 self.onmessage = async (event: MessageEvent<WorkerAnalyzeRequest>) => {
@@ -274,23 +281,43 @@ self.onmessage = async (event: MessageEvent<WorkerAnalyzeRequest>) => {
     } satisfies WorkerOutboundMessage);
 
     const rawImg = new RawImage(resized.data, resized.width, resized.height, 4).rgb();
+    let activeBackend = backend;
     const rawResult = await pipe(rawImg);
     const single = Array.isArray(rawResult) ? rawResult[0] : rawResult;
     if (!single) {
       throw new Error('Modelo não retornou mapa de profundidade.');
     }
 
-    const { depthNormalized, depthWidth, depthHeight } = normalizeDepthTensor(single);
+    let normalized = normalizeDepthTensor(single);
+
+    // Some WebGPU fp16 drivers produce NaN/degenerate depth on certain inputs;
+    // automatically retry on universal WASM q8 so the user never gets a blank depth map.
+    if (!normalized.hasFiniteSpread && activeBackend === 'webgpu') {
+      const wasmPipe = await pipeline('depth-estimation', MODEL_ID, {
+        device: 'wasm',
+        dtype: 'q8',
+      });
+      cachedPipeline = wasmPipe;
+      cachedBackend = 'wasm';
+      activeBackend = 'wasm';
+      const fallbackRaw = await wasmPipe(rawImg);
+      const fallbackSingle = Array.isArray(fallbackRaw) ? fallbackRaw[0] : fallbackRaw;
+      if (!fallbackSingle) {
+        throw new Error('Fallback WASM não retornou mapa de profundidade.');
+      }
+      normalized = normalizeDepthTensor(fallbackSingle);
+    }
+
     const msg: WorkerOutboundMessage = {
       type: 'result',
       requestId: req.requestId,
-      depthNormalized,
-      depthWidth,
-      depthHeight,
-      backend,
+      depthNormalized: normalized.depthNormalized,
+      depthWidth: normalized.depthWidth,
+      depthHeight: normalized.depthHeight,
+      backend: activeBackend,
       inferenceMs: Math.round(performance.now() - startMs),
     };
-    self.postMessage(msg, { transfer: [depthNormalized.buffer] });
+    self.postMessage(msg, { transfer: [normalized.depthNormalized.buffer] });
   } catch (err) {
     const errorMsg: WorkerOutboundMessage = {
       type: 'error',

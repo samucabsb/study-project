@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Clapperboard, Cpu, Sparkles, X } from 'lucide-react';
 import { getPresetById } from '../domain/presets';
 import type {
@@ -8,7 +8,7 @@ import type {
   OpticsAndGradeSpec,
   ProjectItem,
 } from '../domain/models';
-import { createStudioContainer } from '../infrastructure/container';
+import { createStudioContainer, type StudioContainer } from '../infrastructure/container';
 import type { PreparedScene } from '../application/useCases';
 import { BatchQueueRail, type QueueItemViewModel } from './components/BatchQueueRail';
 import { InspectorPanel } from './components/InspectorPanel';
@@ -56,7 +56,7 @@ function triggerBrowserDownload(blob: Blob, fileName: string): void {
 }
 
 export function App() {
-  const container = useMemo(() => createStudioContainer(), []);
+  const [container, setContainer] = useState<StudioContainer | null>(null);
   const [records, setRecords] = useState<StoredSceneRecord[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [exportProgress01, setExportProgress01] = useState<number | null>(null);
@@ -68,15 +68,18 @@ export function App() {
   recordsRef.current = records;
 
   useEffect(() => {
+    const created = createStudioContainer();
+    setContainer(created);
     return () => {
-      container.renderer.dispose();
+      created.renderer.dispose();
     };
-  }, [container]);
+  }, []);
 
   const selectedRecord = records.find((r) => r.item.id === selectedId) ?? records[0] ?? null;
 
   const enqueueDecodedBuffer = useCallback(
     async (decoded: DecodedImageBuffer) => {
+      if (!container) return;
       const id = `scene-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
       const initialItem: ProjectItem = {
         id,
@@ -244,7 +247,7 @@ export function App() {
   }, [selectedRecord]);
 
   const handleExportMp4 = useCallback(async () => {
-    if (!selectedRecord?.prepared) return;
+    if (!container || !selectedRecord?.prepared) return;
     const targetId = selectedRecord.item.id;
     setExportProgress01(0);
 
@@ -284,6 +287,7 @@ export function App() {
   }, [container, selectedRecord]);
 
   const handleExportBatchZip = useCallback(async () => {
+    if (!container) return;
     const batchInputs = recordsRef.current.flatMap((r) =>
       r.item.status === 'ready' && r.prepared
         ? [
@@ -425,7 +429,7 @@ export function App() {
         />
 
         <ViewportPlayer
-          renderer={container.renderer}
+          renderer={container?.renderer ?? null}
           textures={selectedRecord?.prepared?.textures ?? null}
           motion={activeMotion}
           optics={activeOptics}

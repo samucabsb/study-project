@@ -116,6 +116,7 @@ export class WebGL2ParallaxRenderer implements ParallaxRendererPort {
   private bloomPongFbo: FboTarget | null = null;
 
   private uploadedArtifact: OcclusionTexturesArtifact | null = null;
+  private isDisposed = false;
 
   constructor() {
     this.glCanvas = document.createElement('canvas');
@@ -234,6 +235,9 @@ export class WebGL2ParallaxRenderer implements ParallaxRendererPort {
   }
 
   renderDirect(dimensions: RenderDimensions, payload: RenderFramePayload): void {
+    if (this.isDisposed) {
+      throw new Error('WebGL2ParallaxRenderer foi descartado e não pode mais renderizar.');
+    }
     const { width, height } = dimensions;
     this.ensureTexturesUploaded(payload.textures);
     this.ensureFbos(width, height);
@@ -419,6 +423,8 @@ export class WebGL2ParallaxRenderer implements ParallaxRendererPort {
   }
 
   dispose(): void {
+    if (this.isDisposed) return;
+    this.isDisposed = true;
     const { gl } = this;
     gl.deleteTexture(this.origTex);
     gl.deleteTexture(this.bgFillTex);
